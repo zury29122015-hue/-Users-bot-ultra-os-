@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c55ce" />
+    <title>Álbum de Estampas</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">✨ Sobres diarios</p>
+          <h1>Mi álbum de estampas</h1>
+          <p class="hero-copy">
+            Crea tus propias estampas con foto y nombre. Al principio no hay ninguna: toca el botón + para agregar la primera y desbloquear sobres diarios.
+          </p>
+        </div>
+        <button class="ghost-button" id="resetButton" type="button">↻ Reiniciar</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumen del álbum">
+        <article><span class="stat-icon">🏆</span><strong id="completedStat">0/0</strong><small>Estampas pegadas</small></article>
+        <article><span class="stat-icon">🎁</span><strong id="totalStat">0</strong><small>Total conseguidas</small></article>
+        <article><span class="stat-icon">✅</span><strong id="packStat">Disponible</strong><small>Sobre diario</small></article>
+      </section>
+
+      <nav class="tabs" aria-label="Secciones">
+        <button class="active" id="albumTab" type="button">Álbum</button>
+        <button id="packsTab" type="button">Sobres</button>
+      </nav>
+
+      <section id="albumView"></section>
+      <section class="hidden" id="packsView"></section>
+
+      <button class="fab" id="newStickerButton" type="button" aria-label="Crear nueva estampa">+</button>
+    </main>
+
+    <div class="modal-backdrop hidden" id="creatorModal" role="dialog" aria-modal="true" aria-labelledby="creatorTitle">
+      <form class="creator-modal" id="creatorForm">
+        <button class="close-button" id="closeCreatorButton" type="button" aria-label="Cerrar">×</button>
+        <h2 id="creatorTitle">Crear nueva estampa</h2>
+        <p>Tómate una foto, escribe el nombre y se agregará al álbum para que pueda salir en futuros sobres.</p>
+
+        <div class="camera-frame">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <img class="hidden" id="photoPreview" alt="Vista previa de la estampa" />
+        </div>
+        <canvas id="photoCanvas" hidden></canvas>
+        <p class="camera-error hidden" id="cameraError">No se pudo abrir la cámara. Puedes subir una foto desde tu dispositivo.</p>
+
+        <div class="creator-actions">
+          <button id="captureButton" type="button">📷 Tomar foto</button>
+          <button class="secondary" id="uploadButton" type="button">Subir foto</button>
+          <input accept="image/*" hidden id="fileInput" type="file" />
+        </div>
+
+        <label>
+          Nombre de la estampa
+          <input id="nameInput" placeholder="Ej. Mateo 10" maxlength="28" autocomplete="off" />
+        </label>
+        <button class="save-button" id="saveButton" disabled type="submit">Guardar estampa</button>
+      </form>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

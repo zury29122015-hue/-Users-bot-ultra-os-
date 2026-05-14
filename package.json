@@ -1,0 +1,12 @@
+{
+  "name": "album-sobres-diarios",
+  "version": "1.0.0",
+  "description": "App de álbum de estampas con sobres diarios y creación de estampas con cámara.",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 5173",
+    "check": "node --check src/main.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
